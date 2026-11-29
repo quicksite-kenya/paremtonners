@@ -8,3 +8,6 @@ coverage/
 !.env.example
 data/
 .astro/
+
+# Vercel generated files
+.vercel/

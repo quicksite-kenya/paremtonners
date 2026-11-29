@@ -6,7 +6,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 ---
 
 <Layout 
-  title="Inquiry Cart & Quotation Request — Parem Tonners" 
+  title="Inquiry Cart & Quotation Request — Parem Toners" 
   description="Review your selected toner cartridges, adjust quantities, and request an instant quotation via form or WhatsApp."
 >
   <Header slot="header" />
@@ -50,13 +50,13 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   }
 
   function safeAssetUrl(url: string | undefined): string {
-    if (typeof url !== 'string') return '/assets/parem_tonners_logo.jpg';
+    if (typeof url !== 'string') return '/assets/parem_toners_logo.jpg';
     const trimmed = url.trim();
-    if (trimmed === '/logo.png') return '/assets/parem_tonners_logo.jpg';
+    if (trimmed === '/logo.png') return '/assets/parem_toners_logo.jpg';
     if (/^\/assets\/[a-zA-Z0-9._/-]+$/.test(trimmed) && !trimmed.includes('..')) {
       return trimmed;
     }
-    return '/assets/parem_tonners_logo.jpg';
+    return '/assets/parem_toners_logo.jpg';
   }
 
   function el<K extends keyof HTMLElementTagNameMap>(
@@ -202,7 +202,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
       .map((item) => `• ${item.quantity}x ${item.brand} ${item.model}${item.partNumber ? ` (Part: ${item.partNumber})` : ''}`)
       .join('\n');
     const quickWaUrl = `https://wa.me/254722694443?text=${encodeURIComponent(
-      `Hello Parem Tonners, I would like to request an instant quotation for the following items:\n${itemsSummary}\n\nPlease advise on pricing and delivery to my office in Nairobi.`
+      `Hello Parem Toners, I would like to request an instant quotation for the following items:\n${itemsSummary}\n\nPlease advise on pricing and delivery to my office in Nairobi.`
     )}`;
 
     const grid = el('div', 'grid grid-cols-1 lg:grid-cols-12 gap-10');
@@ -417,7 +417,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
         // Proceed cleanly to WhatsApp dispatch summary even if offline
       }
 
-      const orderText = `Hello Parem Tonners, my name is ${nameInput} (Phone: ${phoneInput}${orgInput ? ', ' + orgInput : ''}).\nI would like to place an official inquiry for:\n${itemsSummary}\n${notesInput ? `Delivery Notes: ${notesInput}` : ''}`;
+      const orderText = `Hello Parem Toners, my name is ${nameInput} (Phone: ${phoneInput}${orgInput ? ', ' + orgInput : ''}).\nI would like to place an official inquiry for:\n${itemsSummary}\n${notesInput ? `Delivery Notes: ${notesInput}` : ''}`;
       const waLink = `https://wa.me/254722694443?text=${encodeURIComponent(orderText)}`;
 
       localStorage.removeItem('amanah_cart');

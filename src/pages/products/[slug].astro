@@ -20,11 +20,11 @@ const relatedProducts = getAllProducts()
   .slice(0, 4);
 
 const mainDims = getImageDimensions(product.imageUrl);
-const waOrderUrl = `https://wa.me/254722694443?text=${encodeURIComponent(`Hello Parem Tonners, I would like to inquire about ${product.brand} ${product.model} (Part: ${product.partNumber || 'N/A'}). Please provide a price quotation and delivery options.`)}`;
+const waOrderUrl = `https://wa.me/254722694443?text=${encodeURIComponent(`Hello Parem Toners, I would like to inquire about ${product.brand} ${product.model} (Part: ${product.partNumber || 'N/A'}). Please provide a price quotation and delivery options.`)}`;
 ---
 
 <Layout 
-  title={`${product.model} (${product.brand}) — Parem Tonners`} 
+  title={`${product.model} (${product.brand}) — Parem Toners`} 
   description={product.description}
 >
   <Header slot="header" />

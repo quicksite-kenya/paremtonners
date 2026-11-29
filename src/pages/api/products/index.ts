@@ -1,3 +1,4 @@
+
 import type { APIRoute } from 'astro';
 import { createProduct, getAllProducts } from '../../../lib/db';
 import { isRequestAuthenticated, validateProductPayload } from '../../../lib/auth';
@@ -5,11 +6,24 @@ import { isRequestAuthenticated, validateProductPayload } from '../../../lib/aut
 export const prerender = false;
 
 export const GET: APIRoute = async () => {
-  const products = getAllProducts();
-  return new Response(JSON.stringify({ products }), {
-    status: 200,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-  });
+  try {
+    const products = await getAllProducts();
+
+    return new Response(JSON.stringify({ products }), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store',
+      },
+    });
+  } catch (error) {
+    console.error('Failed to fetch products:', error);
+
+    return new Response(JSON.stringify({ error: 'Unable to load products.' }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    });
+  }
 };
 
 export const POST: APIRoute = async ({ request }) => {
@@ -21,6 +35,7 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   let body: unknown;
+
   try {
     body = await request.json();
   } catch {
@@ -31,6 +46,7 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const validated = validateProductPayload(body);
+
   if ('error' in validated) {
     return new Response(JSON.stringify({ error: validated.error }), {
       status: 400,
@@ -38,9 +54,22 @@ export const POST: APIRoute = async ({ request }) => {
     });
   }
 
-  const created = createProduct(validated.data);
-  return new Response(JSON.stringify({ product: created }), {
-    status: 201,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-  });
+  try {
+    const created = await createProduct(validated.data);
+
+    return new Response(JSON.stringify({ product: created }), {
+      status: 201,
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store',
+      },
+    });
+  } catch (error) {
+    console.error('Failed to create product:', error);
+
+    return new Response(JSON.stringify({ error: 'Unable to create product.' }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    });
+  }
 };

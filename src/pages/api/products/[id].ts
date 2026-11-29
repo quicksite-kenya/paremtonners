@@ -1,3 +1,4 @@
+
 import type { APIRoute } from 'astro';
 import { deleteProduct, updateProduct } from '../../../lib/db';
 import { isRequestAuthenticated, validateProductPayload } from '../../../lib/auth';
@@ -13,6 +14,7 @@ export const PUT: APIRoute = async ({ params, request }) => {
   }
 
   const id = params.id;
+
   if (!id || typeof id !== 'string') {
     return new Response(JSON.stringify({ error: 'Missing product ID.' }), {
       status: 400,
@@ -21,6 +23,7 @@ export const PUT: APIRoute = async ({ params, request }) => {
   }
 
   let body: unknown;
+
   try {
     body = await request.json();
   } catch {
@@ -31,6 +34,7 @@ export const PUT: APIRoute = async ({ params, request }) => {
   }
 
   const validated = validateProductPayload(body);
+
   if ('error' in validated) {
     return new Response(JSON.stringify({ error: validated.error }), {
       status: 400,
@@ -38,18 +42,31 @@ export const PUT: APIRoute = async ({ params, request }) => {
     });
   }
 
-  const updated = updateProduct(id, validated.data);
-  if (!updated) {
-    return new Response(JSON.stringify({ error: 'Product not found.' }), {
-      status: 404,
-      headers: { 'Content-Type': 'application/json' },
+  try {
+    const updated = await updateProduct(id, validated.data);
+
+    if (!updated) {
+      return new Response(JSON.stringify({ error: 'Product not found.' }), {
+        status: 404,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    return new Response(JSON.stringify({ product: updated }), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store',
+      },
+    });
+  } catch (error) {
+    console.error('Failed to update product:', error);
+
+    return new Response(JSON.stringify({ error: 'Unable to update product.' }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
     });
   }
-
-  return new Response(JSON.stringify({ product: updated }), {
-    status: 200,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-  });
 };
 
 export const DELETE: APIRoute = async ({ params, request }) => {
@@ -61,6 +78,7 @@ export const DELETE: APIRoute = async ({ params, request }) => {
   }
 
   const id = params.id;
+
   if (!id || typeof id !== 'string') {
     return new Response(JSON.stringify({ error: 'Missing product ID.' }), {
       status: 400,
@@ -68,16 +86,29 @@ export const DELETE: APIRoute = async ({ params, request }) => {
     });
   }
 
-  const deleted = deleteProduct(id);
-  if (!deleted) {
-    return new Response(JSON.stringify({ error: 'Product not found.' }), {
-      status: 404,
-      headers: { 'Content-Type': 'application/json' },
+  try {
+    const deleted = await deleteProduct(id);
+
+    if (!deleted) {
+      return new Response(JSON.stringify({ error: 'Product not found.' }), {
+        status: 404,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    return new Response(JSON.stringify({ ok: true }), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store',
+      },
+    });
+  } catch (error) {
+    console.error('Failed to delete product:', error);
+
+    return new Response(JSON.stringify({ error: 'Unable to delete product.' }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
     });
   }
-
-  return new Response(JSON.stringify({ ok: true }), {
-    status: 200,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-  });
 };

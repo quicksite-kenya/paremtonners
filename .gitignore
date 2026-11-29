@@ -11,3 +11,5 @@ data/
 
 # Vercel generated files
 .vercel/
+
+*.sqlite-backup

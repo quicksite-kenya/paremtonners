@@ -15,5 +15,5 @@ app.use(express.static(clientDir));
 app.use(ssrHandler);
 
 app.listen(port, '0.0.0.0', () => {
-  console.log(`Parem Toners server listening on http://0.0.0.0:${port}`);
+  console.log(`Amanah Toners server listening on http://0.0.0.0:${port}`);
 });

@@ -6,7 +6,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 ---
 
 <Layout 
-  title="Inquiry Cart & Quotation Request — Parem Toners" 
+  title="Inquiry Cart & Quotation Request — Parem Tonners" 
   description="Review your selected toner cartridges, adjust quantities, and request an instant quotation via form or WhatsApp."
 >
   <Header slot="header" />
@@ -50,13 +50,13 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   }
 
   function safeAssetUrl(url: string | undefined): string {
-    if (typeof url !== 'string') return '/assets/aistudio/parem3_8db6bee6.jpg';
+    if (typeof url !== 'string') return '/assets/parem_tonners_logo.jpg';
     const trimmed = url.trim();
-    if (trimmed === '/logo.png') return '/assets/aistudio/parem3_8db6bee6.jpg';
+    if (trimmed === '/logo.png') return '/assets/parem_tonners_logo.jpg';
     if (/^\/assets\/[a-zA-Z0-9._/-]+$/.test(trimmed) && !trimmed.includes('..')) {
       return trimmed;
     }
-    return '/assets/aistudio/parem3_8db6bee6.jpg';
+    return '/assets/parem_tonners_logo.jpg';
   }
 
   function el<K extends keyof HTMLElementTagNameMap>(
@@ -202,7 +202,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
       .map((item) => `• ${item.quantity}x ${item.brand} ${item.model}${item.partNumber ? ` (Part: ${item.partNumber})` : ''}`)
       .join('\n');
     const quickWaUrl = `https://wa.me/254722694443?text=${encodeURIComponent(
-      `Hello Parem Toners, I would like to request an instant quotation for the following items:\n${itemsSummary}\n\nPlease advise on pricing and delivery to my office in Nairobi.`
+      `Hello Parem Tonners, I would like to request an instant quotation for the following items:\n${itemsSummary}\n\nPlease advise on pricing and delivery to my office in Nairobi.`
     )}`;
 
     const grid = el('div', 'grid grid-cols-1 lg:grid-cols-12 gap-10');
@@ -318,7 +318,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
     deskBox.append(
       el('p', 'text-[10px] font-black text-[#007BA7] uppercase tracking-widest', 'Office Desk'),
       el('p', 'text-xs font-black text-[#0B2046] mt-0.5', 'Latema Road, 00400 • 0722 694443 / +254 722 694443'),
-      el('p', 'text-[11px] font-bold text-slate-600 mt-0.5', 'info@paremagencies.co.ke • paremagencies.co.ke')
+      el('p', 'text-[11px] font-bold text-slate-600 mt-0.5', 'info@paremagencies.co.ke • paremtoners.co.ke')
     );
 
     const formHeading = el('h2', 'text-xl font-black text-[#0B2046] uppercase mb-4', 'Request Official Quote');
@@ -417,7 +417,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
         // Proceed cleanly to WhatsApp dispatch summary even if offline
       }
 
-      const orderText = `Hello Parem Toners, my name is ${nameInput} (Phone: ${phoneInput}${orgInput ? ', ' + orgInput : ''}).\nI would like to place an official inquiry for:\n${itemsSummary}\n${notesInput ? `Delivery Notes: ${notesInput}` : ''}`;
+      const orderText = `Hello Parem Tonners, my name is ${nameInput} (Phone: ${phoneInput}${orgInput ? ', ' + orgInput : ''}).\nI would like to place an official inquiry for:\n${itemsSummary}\n${notesInput ? `Delivery Notes: ${notesInput}` : ''}`;
       const waLink = `https://wa.me/254722694443?text=${encodeURIComponent(orderText)}`;
 
       localStorage.removeItem('amanah_cart');

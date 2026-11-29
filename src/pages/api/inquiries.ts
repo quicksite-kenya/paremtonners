@@ -29,7 +29,7 @@ export const POST: APIRoute = async ({ request }) => {
     });
   }
 
-  const id = await recordInquiry({
+  const id = recordInquiry({
     type,
     name,
     phone,

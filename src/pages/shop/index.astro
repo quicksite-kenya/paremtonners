@@ -8,14 +8,14 @@ import { getImageDimensions } from '../../data/products';
 
 export const prerender = false;
 
-const allProducts = await getAllProducts();
+const allProducts = getAllProducts();
 const brands = ['ALL', ...Array.from(new Set(allProducts.map((p) => p.brand)))];
 const categories = ['ALL', ...Array.from(new Set(allProducts.map((p) => p.category)))];
 ---
 
 <Layout 
-  title="Shop Premium Toners & Cartridges — Parem Toners Nairobi" 
-  description="Browse 100% genuine HP, Canon, Kyocera, and Konica Minolta toner cartridges, ink bottles, and printers at Parem Toners in Nairobi, Kenya."
+  title="Shop Premium Toners & Cartridges — Parem Tonners Nairobi" 
+  description="Browse 100% genuine HP, Canon, Kyocera, and Konica Minolta toner cartridges, ink bottles, and printers at Parem Tonners in Nairobi, Kenya."
 >
   <Header slot="header" />
 
@@ -116,7 +116,7 @@ const categories = ['ALL', ...Array.from(new Set(allProducts.map((p) => p.catego
         const dims = getImageDimensions(product.imageUrl);
         return (
           <div 
-            class="product-card bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col border border-[#BAE6FD]/80 hover:border-[#00CCFF] group transition-all hover:-translate-y-2 duration-300"
+            class="product-card bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col border border-[#BAE6FD] hover:border-[#00CCFF] group transition-all hover:-translate-y-2 duration-300"
             data-model={product.model.toLowerCase()}
             data-brand={product.brand.toLowerCase()}
             data-category={product.category.toLowerCase()}
@@ -156,10 +156,10 @@ const categories = ['ALL', ...Array.from(new Set(allProducts.map((p) => p.catego
                 </p>
               )}
               <p class="text-xs text-slate-600 mb-6 flex-1 line-clamp-2 font-medium leading-relaxed">{product.description}</p>
-              <div class="flex items-center justify-between mt-auto pt-4 border-t border-[#E6F9FF] gap-2">
+              <div class="flex items-center justify-between mt-auto pt-4 border-t border-[#BAE6FD]/60 gap-2">
                 <a 
                   href={`/products/${product.slug}/`} 
-                  class="bg-[#E6F9FF] hover:bg-[#CCF3FF] text-[#0B2046] text-xs font-black px-3 py-2.5 rounded-xl transition-all text-center uppercase tracking-wider flex-1 border border-[#00CCFF]/30"
+                  class="bg-[#E6F9FF] hover:bg-[#CCF3FF] text-[#0B2046] text-xs font-black px-3 py-2.5 rounded-xl transition-all text-center uppercase tracking-wider flex-1"
                 >
                   Details
                 </a>
@@ -183,7 +183,7 @@ const categories = ['ALL', ...Array.from(new Set(allProducts.map((p) => p.catego
       <div class="bg-white p-10 rounded-3xl shadow-xl border border-[#BAE6FD]">
         <svg aria-hidden="true" class="w-12 h-12 text-[#007BA7] mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <h2 class="text-lg font-black text-[#0B2046] uppercase mb-2">No matching products found</h2>
-        <p class="text-xs text-slate-600 mb-6 font-medium">Try clearing your filters or contact our customer support team directly at Latema Road, 00400.</p>
+        <p class="text-xs text-slate-600 mb-6 font-medium">Try clearing your filters or contact our customer support team on 0722 694443 at Latema Road, 00400.</p>
         <button type="button" id="reset-filters-btn" class="bg-[#0B2046] text-white text-xs font-black py-3 px-6 rounded-xl uppercase tracking-wider shadow-lg cursor-pointer border border-[#00CCFF]/30">
           Reset Filters
         </button>

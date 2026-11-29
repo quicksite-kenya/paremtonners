@@ -37,7 +37,7 @@ const categoryDetails: Record<string, { category: string; title: string; subtitl
   }
 };
 
-const { category: dbCategory, products } = await getProductsByCategorySlug(slug);
+const { category: dbCategory, products } = getProductsByCategorySlug(slug);
 const knownDetails = categoryDetails[slug];
 const category = dbCategory || knownDetails?.category || '';
 
@@ -51,8 +51,8 @@ const narrative = knownDetails?.narrative || `Original certified ${category} for
 ---
 
 <Layout 
-  title={`${title} — Parem Toners`}
-  description={`Shop genuine ${title} at Parem Toners in Nairobi, Kenya. Original manufacturer quality with fast same-day dispatch.`}
+  title={`${title} — Parem Tonners`}
+  description={`Shop genuine ${title} at Parem Tonners in Nairobi, Kenya. Original manufacturer quality with fast same-day dispatch.`}
 >
   <Header slot="header" />
 
@@ -105,7 +105,7 @@ const narrative = knownDetails?.narrative || `Original certified ${category} for
       {products.map((product, idx) => {
         const dims = getImageDimensions(product.imageUrl);
         return (
-          <div class="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col border border-[#BAE6FD]/80 hover:border-[#00CCFF] group transition-all hover:-translate-y-2 duration-300">
+          <div class="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col border border-[#BAE6FD] hover:border-[#00CCFF] group transition-all hover:-translate-y-2 duration-300">
             <div class="aspect-square bg-[#F0FBFF] relative overflow-hidden flex items-center justify-center p-6">
               <img
                 src={product.imageUrl}
@@ -140,10 +140,10 @@ const narrative = knownDetails?.narrative || `Original certified ${category} for
               )}
               <p class="text-xs text-slate-600 mb-6 flex-1 line-clamp-2 font-medium leading-relaxed">{product.description}</p>
               
-              <div class="flex items-center justify-between mt-auto pt-4 border-t border-[#E6F9FF] gap-2">
+              <div class="flex items-center justify-between mt-auto pt-4 border-t border-[#BAE6FD]/60 gap-2">
                 <a 
                   href={`/products/${product.slug}/`} 
-                  class="bg-[#E6F9FF] hover:bg-[#CCF3FF] text-[#0B2046] text-xs font-black px-3 py-2.5 rounded-xl transition-all text-center uppercase tracking-wider flex-1 border border-[#00CCFF]/30"
+                  class="bg-[#E6F9FF] hover:bg-[#CCF3FF] text-[#0B2046] text-xs font-black px-3 py-2.5 rounded-xl transition-all text-center uppercase tracking-wider flex-1"
                 >
                   Details
                 </a>
@@ -165,7 +165,7 @@ const narrative = knownDetails?.narrative || `Original certified ${category} for
     <!-- Category Advice Card -->
     <div class="mt-16 bg-[#0B2046] rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden border-t-4 border-[#00CCFF]">
       <div class="relative z-10">
-        <span class="text-[#00CCFF] font-black text-xs uppercase tracking-widest block mb-1">Corporate Inquiries & Bulk Supply</span>
+        <span class="text-[#00CCFF] font-black text-xs uppercase tracking-widest block mb-1">Corporate Inquiries &amp; Bulk Supply</span>
         <h3 class="text-2xl font-black uppercase mb-2">Need a custom quote for {title}?</h3>
         <p class="text-slate-300 text-xs font-medium max-w-xl">
           We provide formal proforma invoices, scheduled monthly refills, and direct office delivery across Nairobi and upcountry.
@@ -173,7 +173,7 @@ const narrative = knownDetails?.narrative || `Original certified ${category} for
       </div>
       <div class="relative z-10 flex flex-col sm:flex-row gap-3 shrink-0">
         <a 
-          href={`https://wa.me/254722694443?text=${encodeURIComponent(`Hello Parem Toners, I need a quotation for ${title}.`)}`}
+          href={`https://wa.me/254722694443?text=${encodeURIComponent(`Hello Parem Tonners, I need a quotation for ${title}.`)}`}
           target="_blank"
           rel="noopener noreferrer"
           class="bg-[#00CCFF] hover:bg-[#38D8FF] text-[#0B2046] font-black px-6 py-3.5 rounded-xl text-xs uppercase tracking-widest transition-all shadow-xl flex items-center justify-center space-x-2"

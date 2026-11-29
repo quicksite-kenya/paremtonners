@@ -9,22 +9,22 @@ import { getImageDimensions } from '../../data/products';
 export const prerender = false;
 
 const slug = Astro.params.slug || '';
-const product = await getProductBySlug(slug);
+const product = getProductBySlug(slug);
 
 if (!product) {
   return new Response('Product not found', { status: 404 });
 }
 
-const relatedProducts = (await getAllProducts())
+const relatedProducts = getAllProducts()
   .filter((p) => p.brand === product.brand && p.id !== product.id)
   .slice(0, 4);
 
 const mainDims = getImageDimensions(product.imageUrl);
-const waOrderUrl = `https://wa.me/254722694443?text=${encodeURIComponent(`Hello Parem Toners, I would like to inquire about ${product.brand} ${product.model} (Part: ${product.partNumber || 'N/A'}). Please provide a price quotation and delivery options for Nairobi.`)}`;
+const waOrderUrl = `https://wa.me/254722694443?text=${encodeURIComponent(`Hello Parem Tonners, I would like to inquire about ${product.brand} ${product.model} (Part: ${product.partNumber || 'N/A'}). Please provide a price quotation and delivery options.`)}`;
 ---
 
 <Layout 
-  title={`${product.model} (${product.brand}) — Parem Toners Kenya`} 
+  title={`${product.model} (${product.brand}) — Parem Tonners`} 
   description={product.description}
 >
   <Header slot="header" />
@@ -39,7 +39,7 @@ const waOrderUrl = `https://wa.me/254722694443?text=${encodeURIComponent(`Hello 
 
     <div class="bg-white rounded-3xl shadow-xl border border-[#BAE6FD] overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 p-6 sm:p-10 lg:p-12 mb-16">
       <!-- Image Gallery Column -->
-      <div class="lg:col-span-6 flex flex-col items-center justify-center bg-[#F0FBFF] rounded-2xl p-8 border border-[#BAE6FD]/80 relative">
+      <div class="lg:col-span-6 flex flex-col items-center justify-center bg-[#F0FBFF] rounded-2xl p-8 border border-[#BAE6FD] relative">
         <div class="absolute top-6 left-6">
           <span class="bg-[#0B2046] text-[#00CCFF] text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow-md border border-[#00CCFF]/30">
             {product.brand}
@@ -53,7 +53,7 @@ const waOrderUrl = `https://wa.me/254722694443?text=${encodeURIComponent(`Hello 
           decoding="async"
           class="max-h-[420px] w-full object-contain my-auto" 
         />
-        <div class="mt-4 pt-4 border-t border-[#BAE6FD]/80 w-full flex items-center justify-between text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+        <div class="mt-4 pt-4 border-t border-[#BAE6FD] w-full flex items-center justify-between text-[11px] font-bold text-slate-600 uppercase tracking-wider">
           <span>Official Packaging</span>
           <span class="text-[#007BA7] font-black">100% Genuine Certified</span>
         </div>
@@ -118,7 +118,7 @@ const waOrderUrl = `https://wa.me/254722694443?text=${encodeURIComponent(`Hello 
         </div>
 
         <!-- Purchase & Inquiry Actions -->
-        <div class="pt-6 border-t border-[#E6F9FF] flex flex-col sm:flex-row gap-4">
+        <div class="pt-6 border-t border-[#BAE6FD]/60 flex flex-col sm:flex-row gap-4">
           <button
             type="button"
             id="add-to-inquiry-btn"
@@ -161,7 +161,7 @@ const waOrderUrl = `https://wa.me/254722694443?text=${encodeURIComponent(`Hello 
           {relatedProducts.map((rel) => {
             const relDims = getImageDimensions(rel.imageUrl);
             return (
-              <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col border border-[#BAE6FD]/80 hover:border-[#00CCFF] group transition-all hover:-translate-y-1">
+              <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col border border-[#BAE6FD] hover:border-[#00CCFF] group transition-all hover:-translate-y-1">
                 <div class="aspect-square bg-[#F0FBFF] relative overflow-hidden flex items-center justify-center p-4">
                   <img
                     src={rel.imageUrl}
@@ -180,7 +180,7 @@ const waOrderUrl = `https://wa.me/254722694443?text=${encodeURIComponent(`Hello 
                     </h3>
                   </a>
                   <p class="text-xs text-slate-600 line-clamp-2 mb-4 font-medium">{rel.description}</p>
-                  <div class="mt-auto pt-3 border-t border-[#E6F9FF] flex items-center justify-between">
+                  <div class="mt-auto pt-3 border-t border-[#BAE6FD]/60 flex items-center justify-between">
                     <span class="text-[10px] font-black text-emerald-700 uppercase">In Stock</span>
                     <a href={`/products/${rel.slug}/`} class="text-xs font-black text-[#0B2046] hover:text-[#007BA7] uppercase tracking-wider">
                       View &rarr;

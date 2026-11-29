@@ -10,14 +10,14 @@ export const prerender = false;
 const assetPaths = Object.keys(IMAGE_DIMENSIONS);
 ---
 
-<Layout title="Admin Portal — Parem Toners" noindex={true}>
+<Layout title="Admin Portal — Parem Tonners" noindex={true}>
   <Header slot="header" />
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
     <Breadcrumb items={[
       { name: 'Admin Portal' }
     ]} />
-    <h1 class="sr-only">Parem Toners Admin Portal</h1>
+    <h1 class="sr-only">Parem Tonners Admin Portal</h1>
   </div>
 
   <div id="admin-root" data-assets={JSON.stringify(assetPaths)}>
@@ -71,13 +71,13 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
   let statusBannerIsError = false;
 
   function safeAssetUrl(url: string | undefined): string {
-    if (typeof url !== 'string') return '/assets/aistudio/parem3_8db6bee6.jpg';
+    if (typeof url !== 'string') return '/assets/parem_tonners_logo.jpg';
     const trimmed = url.trim();
-    if (trimmed === '/logo.png') return '/assets/aistudio/parem3_8db6bee6.jpg';
+    if (trimmed === '/logo.png') return '/assets/parem_tonners_logo.jpg';
     if (/^\/assets\/[a-zA-Z0-9._/-]+$/.test(trimmed) && !trimmed.includes('..')) {
       return trimmed;
     }
-    return '/assets/aistudio/parem3_8db6bee6.jpg';
+    return '/assets/parem_tonners_logo.jpg';
   }
 
   function el<K extends keyof HTMLElementTagNameMap>(
@@ -733,7 +733,7 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
     bannerLeft.append(
       el('span', 'bg-[#00CCFF] text-[#0B2046] text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest inline-block mb-2', 'Authenticated Session'),
       el('h2', 'text-3xl font-black uppercase tracking-tight', 'Inventory Management'),
-      el('p', 'text-xs text-[#BAE6FD] uppercase tracking-widest mt-1', 'Parem Toners • Latema Road, 00400')
+      el('p', 'text-xs text-[#BAE6FD] uppercase tracking-widest mt-1', 'Parem Tonners • Latema Road, 00400')
     );
 
     const bannerActions = el('div', 'flex items-center space-x-4 relative z-10');

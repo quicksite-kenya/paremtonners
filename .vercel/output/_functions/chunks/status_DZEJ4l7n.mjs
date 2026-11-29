@@ -1,5 +1,5 @@
 import { t as __exportAll } from "./rolldown-runtime_D8jQpDG7.mjs";
-import { a as isAdminConfigured, o as isRequestAuthenticated } from "./auth_B0ohMqWU.mjs";
+import { a as isAdminConfigured, o as isRequestAuthenticated } from "./auth_Bxlvt4TK.mjs";
 // src/pages/api/admin/status.ts
 var status_exports = /* @__PURE__ */ __exportAll({
 	GET: () => GET,
@@ -7,7 +7,7 @@ var status_exports = /* @__PURE__ */ __exportAll({
 });
 var GET = async ({ request }) => {
 	const envConfigured = Boolean(process.env.ADMIN_PASSCODE?.trim());
-	const needsSetup = !await isAdminConfigured();
+	const needsSetup = !isAdminConfigured();
 	const authenticated = isRequestAuthenticated(request);
 	return new Response(JSON.stringify({
 		envConfigured,

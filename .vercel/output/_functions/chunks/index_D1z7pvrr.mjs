@@ -1,6 +1,6 @@
 import { t as __exportAll } from "./rolldown-runtime_D8jQpDG7.mjs";
-import { i as getAllProducts, n as createProduct } from "./db_CTBBhIk4.mjs";
-import { l as validateProductPayload, o as isRequestAuthenticated } from "./auth_B0ohMqWU.mjs";
+import { i as getAllProducts, n as createProduct } from "./db_t-jcHjS3.mjs";
+import { l as validateProductPayload, o as isRequestAuthenticated } from "./auth_Bxlvt4TK.mjs";
 // src/pages/api/products/index.ts
 var products_exports = /* @__PURE__ */ __exportAll({
 	GET: () => GET,
@@ -8,7 +8,7 @@ var products_exports = /* @__PURE__ */ __exportAll({
 	prerender: () => false
 });
 var GET = async () => {
-	const products = await getAllProducts();
+	const products = getAllProducts();
 	return new Response(JSON.stringify({ products }), {
 		status: 200,
 		headers: {
@@ -39,7 +39,7 @@ var POST = async ({ request }) => {
 		status: 400,
 		headers: { "Content-Type": "application/json" }
 	});
-	const created = await createProduct(validated.data);
+	const created = createProduct(validated.data);
 	return new Response(JSON.stringify({ product: created }), {
 		status: 201,
 		headers: {

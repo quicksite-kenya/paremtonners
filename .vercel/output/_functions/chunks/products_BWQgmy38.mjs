@@ -1,8 +1,8 @@
 // src/data/products.ts
 var IMAGE_DIMENSIONS = {
-	"/assets/aistudio/parem3_8db6bee6.jpg": {
-		width: 196,
-		height: 200
+	"/assets/parem_toners_logo.jpg": {
+		width: 512,
+		height: 512
 	},
 	"/logo.png": {
 		width: 512,

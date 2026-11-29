@@ -1,5 +1,5 @@
 import { t as __exportAll } from "./rolldown-runtime_D8jQpDG7.mjs";
-import { c as recordFailedLoginAttempt, i as getClientKey, n as claimInitialAdminPassword, r as clearFailedLoginAttempts, s as issueAdminToken, t as checkLoginRateLimit } from "./auth_B0ohMqWU.mjs";
+import { c as recordFailedLoginAttempt, i as getClientKey, n as claimInitialAdminPassword, r as clearFailedLoginAttempts, s as issueAdminToken, t as checkLoginRateLimit } from "./auth_Bxlvt4TK.mjs";
 // src/pages/api/admin/setup.ts
 var setup_exports = /* @__PURE__ */ __exportAll({
 	POST: () => POST,
@@ -25,7 +25,7 @@ var POST = async ({ request }) => {
 		});
 	}
 	const password = typeof body.password === "string" ? body.password : "";
-	const result = await claimInitialAdminPassword(password);
+	const result = claimInitialAdminPassword(password);
 	if (!result.ok) {
 		recordFailedLoginAttempt(clientKey);
 		const status = result.error?.includes("already") ? 403 : 400;

@@ -1,5 +1,5 @@
 import { t as __exportAll } from "./rolldown-runtime_D8jQpDG7.mjs";
-import { l as recordInquiry } from "./db_CTBBhIk4.mjs";
+import { l as recordInquiry } from "./db_t-jcHjS3.mjs";
 // src/pages/api/inquiries.ts
 var inquiries_exports = /* @__PURE__ */ __exportAll({
 	POST: () => POST,
@@ -26,7 +26,7 @@ var POST = async ({ request }) => {
 		status: 400,
 		headers: { "Content-Type": "application/json" }
 	});
-	const id = await recordInquiry({
+	const id = recordInquiry({
 		type,
 		name,
 		phone,

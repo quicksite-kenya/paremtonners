@@ -1,5 +1,5 @@
 import { t as __exportAll } from "./rolldown-runtime_D8jQpDG7.mjs";
-import { a as isAdminConfigured, c as recordFailedLoginAttempt, i as getClientKey, r as clearFailedLoginAttempts, s as issueAdminToken, t as checkLoginRateLimit, u as verifyAdminCredentials } from "./auth_B0ohMqWU.mjs";
+import { a as isAdminConfigured, c as recordFailedLoginAttempt, i as getClientKey, r as clearFailedLoginAttempts, s as issueAdminToken, t as checkLoginRateLimit, u as verifyAdminCredentials } from "./auth_Bxlvt4TK.mjs";
 // src/pages/api/admin/login.ts
 var login_exports = /* @__PURE__ */ __exportAll({
 	POST: () => POST,
@@ -15,7 +15,7 @@ var POST = async ({ request }) => {
 			"Cache-Control": "no-store"
 		}
 	});
-	if (!await isAdminConfigured()) return new Response(JSON.stringify({
+	if (!isAdminConfigured()) return new Response(JSON.stringify({
 		error: "Admin access has not been initialized yet.",
 		needsSetup: true
 	}), {
@@ -35,7 +35,7 @@ var POST = async ({ request }) => {
 		});
 	}
 	const password = typeof body.password === "string" ? body.password : "";
-	if (!await verifyAdminCredentials(password)) {
+	if (!verifyAdminCredentials(password)) {
 		recordFailedLoginAttempt(clientKey);
 		return new Response(JSON.stringify({ error: "Incorrect admin password." }), {
 			status: 401,

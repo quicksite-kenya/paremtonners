@@ -1,6 +1,6 @@
 import { t as __exportAll } from "./rolldown-runtime_D8jQpDG7.mjs";
-import { r as deleteProduct, u as updateProduct } from "./db_CTBBhIk4.mjs";
-import { l as validateProductPayload, o as isRequestAuthenticated } from "./auth_B0ohMqWU.mjs";
+import { r as deleteProduct, u as updateProduct } from "./db_t-jcHjS3.mjs";
+import { l as validateProductPayload, o as isRequestAuthenticated } from "./auth_Bxlvt4TK.mjs";
 // src/pages/api/products/[id].ts
 var _id__exports = /* @__PURE__ */ __exportAll({
 	DELETE: () => DELETE,
@@ -34,7 +34,7 @@ var PUT = async ({ params, request }) => {
 		status: 400,
 		headers: { "Content-Type": "application/json" }
 	});
-	const updated = await updateProduct(id, validated.data);
+	const updated = updateProduct(id, validated.data);
 	if (!updated) return new Response(JSON.stringify({ error: "Product not found." }), {
 		status: 404,
 		headers: { "Content-Type": "application/json" }
@@ -60,7 +60,7 @@ var DELETE = async ({ params, request }) => {
 		status: 400,
 		headers: { "Content-Type": "application/json" }
 	});
-	if (!await deleteProduct(id)) return new Response(JSON.stringify({ error: "Product not found." }), {
+	if (!deleteProduct(id)) return new Response(JSON.stringify({ error: "Product not found." }), {
 		status: 404,
 		headers: { "Content-Type": "application/json" }
 	});

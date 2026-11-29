@@ -1,12 +1,11 @@
-import { a as getClaimedAdminHash, t as claimAdminPasswordHash } from "./db_CTBBhIk4.mjs";
+import { a as getClaimedAdminHash, t as claimAdminPasswordHash } from "./db_t-jcHjS3.mjs";
 import crypto from "node:crypto";
 // src/lib/auth.ts
 function getSessionSecret() {
 	const envSecret = process.env.SESSION_SECRET?.trim();
-	if (envSecret && envSecret.length >= 32) return envSecret;
-	if (process.env.NODE_ENV === "production") throw new Error("SESSION_SECRET must be configured with at least 32 characters.");
+	if (envSecret && envSecret.length >= 16) return envSecret;
 	const g = globalThis;
-	if (!g.__amanahSessionSecret) g.__amanahSessionSecret = crypto.randomBytes(48).toString("hex");
+	if (!g.__amanahSessionSecret) g.__amanahSessionSecret = crypto.randomBytes(32).toString("hex");
 	return g.__amanahSessionSecret;
 }
 function getEnvAdminPasscode() {
@@ -29,29 +28,28 @@ function verifyScryptHash(password, storedHash) {
 	if (expected.length !== actual.length) return false;
 	return crypto.timingSafeEqual(expected, actual);
 }
-async function verifyAdminCredentials(password) {
+function verifyAdminCredentials(password) {
 	if (!password || typeof password !== "string") return false;
 	const envPass = getEnvAdminPasscode();
 	if (envPass) return crypto.timingSafeEqual(sha256Buffer(password), sha256Buffer(envPass));
-	const claimedHash = await getClaimedAdminHash();
+	const claimedHash = getClaimedAdminHash();
 	if (!claimedHash) return false;
 	return verifyScryptHash(password, claimedHash);
 }
-async function isAdminConfigured() {
-	if (getEnvAdminPasscode()) return true;
-	return Boolean(await getClaimedAdminHash());
+function isAdminConfigured() {
+	return Boolean(getEnvAdminPasscode() || getClaimedAdminHash());
 }
-async function claimInitialAdminPassword(password) {
+function claimInitialAdminPassword(password) {
+	if (isAdminConfigured()) return {
+		ok: false,
+		error: "Admin access is already configured."
+	};
 	if (typeof password !== "string" || password.length < 8 || password.length > 128) return {
 		ok: false,
 		error: "Password must be between 8 and 128 characters."
 	};
-	if (await isAdminConfigured()) return {
-		ok: false,
-		error: "Admin access is already configured."
-	};
 	const hash = hashPasswordScrypt(password);
-	if (!await claimAdminPasswordHash(hash)) return {
+	if (!claimAdminPasswordHash(hash)) return {
 		ok: false,
 		error: "Admin access has already been claimed."
 	};
@@ -73,12 +71,7 @@ function verifyAdminToken(token) {
 	if (parts.length !== 2) return false;
 	const [encodedPayload, providedSig] = parts;
 	if (!encodedPayload || !providedSig) return false;
-	let expectedSig;
-	try {
-		expectedSig = crypto.createHmac("sha256", getSessionSecret()).update(encodedPayload).digest("base64url");
-	} catch {
-		return false;
-	}
+	const expectedSig = crypto.createHmac("sha256", getSessionSecret()).update(encodedPayload).digest("base64url");
 	const a = Buffer.from(providedSig, "utf8");
 	const b = Buffer.from(expectedSig, "utf8");
 	if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
@@ -160,11 +153,11 @@ function validateProductPayload(raw) {
 	const stockNum = typeof body.stock === "number" ? body.stock : Number(body.stock);
 	if (brand.length < 1 || brand.length > 60) return {
 		ok: false,
-		error: "Brand is required (1-60 characters)."
+		error: "Brand is required (1–60 characters)."
 	};
 	if (model.length < 2 || model.length > 140) return {
 		ok: false,
-		error: "Model name is required (2-140 characters)."
+		error: "Model name is required (2–140 characters)."
 	};
 	if (!ALLOWED_CATEGORIES.has(category)) return {
 		ok: false,

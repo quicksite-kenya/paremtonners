@@ -81,6 +81,18 @@ const waOrderUrl = `https://wa.me/254722694443?text=${encodeURIComponent(`Hello 
             </p>
           )}
 
+          <div class="mb-6">
+            {product.price != null && product.price > 0 ? (
+              <p class="text-3xl font-black text-[#007BA7]">
+                KSh {product.price.toLocaleString('en-KE')}
+              </p>
+            ) : (
+              <p class="text-xl font-black text-[#007BA7] uppercase tracking-wide">
+                Request Price
+              </p>
+            )}
+          </div>
+
           <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 font-medium">
             {product.description}
           </p>

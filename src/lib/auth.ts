@@ -358,7 +358,13 @@ export function validateProductPayload(
       ? body.stock
       : Number(body.stock);
 
-  if (brand.length < 1 || brand.length > 60) {
+  
+  const priceNum =
+    body.price === undefined || body.price === null || body.price === ''
+      ? null
+      : typeof body.price === 'number'
+        ? body.price
+        : Number(body.price);if (brand.length < 1 || brand.length > 60) {
     return {
       ok: false,
       error: 'Brand is required (1-60 characters).',
@@ -389,6 +395,20 @@ export function validateProductPayload(
       error: 'Stock must be a whole number between 0 and 100,000.',
     };
   }
+  if (
+    priceNum !== null &&
+    (
+      !Number.isFinite(priceNum) ||
+      priceNum <= 0 ||
+      priceNum > 1000000000 ||
+      Number(priceNum.toFixed(2)) !== priceNum
+    )
+  ) {
+    return {
+      ok: false,
+      error: 'Price must be a positive amount with no more than 2 decimal places.',
+    };
+  }
 
   if (!isSafeAssetPath(rawImage)) {
     return {
@@ -415,6 +435,7 @@ export function validateProductPayload(
       imageUrl: rawImage,
       description,
       stock: stockNum,
+      price: priceNum,
     },
   };
 }

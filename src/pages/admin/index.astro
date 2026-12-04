@@ -41,6 +41,7 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
     imageUrl: string;
     description: string;
     stock: number;
+    price?: number | null;
     inquiryOnly: boolean;
   }
 
@@ -502,7 +503,20 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
     stockInput.value = String(editingProduct ? editingProduct.stock : 25);
     stockWrap.append(stockLabel, stockInput);
 
-    grid.append(brandWrap, modelWrap, partWrap, stockWrap);
+    // Optional Price input
+    const priceWrap = el('div');
+    const priceLabel = el('label', 'block text-xs font-black text-slate-700 uppercase tracking-wider mb-2', 'Price (KSh)');
+    priceLabel.htmlFor = 'form-price';
+    const priceInput = el('input', 'w-full bg-[#F0FBFF] border border-[#BAE6FD] rounded-xl py-3 px-4 focus:ring-2 focus:ring-[#00CCFF] outline-none font-bold text-sm');
+    priceInput.id = 'form-price';
+    priceInput.type = 'number';
+    priceInput.min = '0.01';
+    priceInput.step = '0.01';
+    priceInput.placeholder = 'Leave blank for Request Price';
+    priceInput.value = editingProduct?.price != null ? String(editingProduct.price) : '';
+    priceWrap.append(priceLabel, priceInput);
+
+    grid.append(brandWrap, modelWrap, partWrap, stockWrap, priceWrap);
 
     // Category select
     const catWrap = el('div');
@@ -596,6 +610,7 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
         model: modelInput.value.trim(),
         partNumber: partInput.value.trim(),
         stock: Number.parseInt(stockInput.value, 10),
+    price: priceInput.value.trim() === '' ? null : Number(priceInput.value),
         category: catSelect.value,
         compatiblePrinters: printersInput.value.trim(),
         description: descInput.value.trim(),

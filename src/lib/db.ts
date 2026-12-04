@@ -13,6 +13,7 @@ type ProductRow = {
   image_url: string;
   description: string;
   stock: number;
+  price: number | null;
   inquiry_only: boolean;
   created_at: string;
   updated_at: string;
@@ -27,6 +28,7 @@ export type ProductInput = {
   imageUrl: string;
   description: string;
   stock: number;
+  price?: number | null;
 };
 
 type InquiryInput = {
@@ -75,6 +77,7 @@ function mapRow(row: ProductRow): Product {
     imageUrl: row.image_url,
     description: row.description,
     stock: row.stock,
+    price: row.price ?? null,
     inquiryOnly: Boolean(row.inquiry_only),
   };
 }
@@ -205,6 +208,7 @@ export async function createProduct(
       image_url: input.imageUrl,
       description: input.description,
       stock: input.stock,
+      price: input.price ?? null,
       inquiry_only: true,
     })
     .select('*')
@@ -236,6 +240,7 @@ export async function updateProduct(
       image_url: input.imageUrl,
       description: input.description,
       stock: input.stock,
+      price: input.price ?? null,
       updated_at: new Date().toISOString(),
     })
     .eq('id', id)
@@ -310,3 +315,4 @@ export async function recordInquiry(
 
   return Number(data.id);
 }
+

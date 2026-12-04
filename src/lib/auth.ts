@@ -1,4 +1,4 @@
-
+﻿
 import crypto from 'node:crypto';
 import {
   claimAdminPasswordHash,
@@ -294,18 +294,42 @@ export function isSafeAssetPath(url: string): boolean {
   const trimmed = url.trim();
 
   if (
-    !trimmed.startsWith('/') ||
-    trimmed.startsWith('//') ||
-    trimmed.includes('..') ||
-    trimmed.includes('\\')
+    trimmed === '/logo.png' ||
+    (
+      trimmed.startsWith('/assets/') &&
+      !trimmed.startsWith('//') &&
+      !trimmed.includes('..') &&
+      !trimmed.includes('\\') &&
+      /^\/assets\/[a-zA-Z0-9._/-]+$/.test(trimmed)
+    )
   ) {
-    return false;
+    return true;
   }
 
-  return (
-    trimmed === '/logo.png' ||
-    /^\/assets\/[a-zA-Z0-9._/-]+$/.test(trimmed)
-  );
+  try {
+    const supabaseUrl = (
+      import.meta.env.SUPABASE_URL ||
+      process.env.SUPABASE_URL ||
+      ''
+    ).trim();
+
+    if (!supabaseUrl) return false;
+
+    const expectedOrigin = new URL(supabaseUrl).origin;
+    const imageUrl = new URL(trimmed);
+
+    return (
+      imageUrl.protocol === 'https:' &&
+      imageUrl.origin === expectedOrigin &&
+      !imageUrl.username &&
+      !imageUrl.password &&
+      !imageUrl.search &&
+      !imageUrl.hash &&
+      /^\/storage\/v1\/object\/public\/product-images\/[a-f0-9-]+\.(jpg|png|webp)$/i.test(imageUrl.pathname)
+    );
+  } catch {
+    return false;
+  }
 }
 
 const ALLOWED_CATEGORIES = new Set([
@@ -413,7 +437,7 @@ export function validateProductPayload(
   if (!isSafeAssetPath(rawImage)) {
     return {
       ok: false,
-      error: 'Image path must point to a valid local /assets/... or /logo.png asset.',
+      error: 'Image must be a valid local asset or an image uploaded to the product-images storage bucket.',
     };
   }
 
@@ -439,3 +463,4 @@ export function validateProductPayload(
     },
   };
 }
+

@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -10,7 +10,7 @@ export const prerender = false;
 const assetPaths = Object.keys(IMAGE_DIMENSIONS);
 ---
 
-<Layout title="Admin Portal — Parem Toners" noindex={true}>
+<Layout title="Admin Portal â€” Parem Toners" noindex={true}>
   <Header slot="header" />
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -74,10 +74,35 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
   function safeAssetUrl(url: string | undefined): string {
     if (typeof url !== 'string') return '/assets/parem_toners_logo.jpg';
     const trimmed = url.trim();
+
     if (trimmed === '/logo.png') return '/assets/parem_toners_logo.jpg';
-    if (/^\/assets\/[a-zA-Z0-9._/-]+$/.test(trimmed) && !trimmed.includes('..')) {
+
+    if (
+      trimmed.startsWith('/assets/') &&
+      !trimmed.includes('..') &&
+      !trimmed.includes('\\') &&
+      /^\/assets\/[a-zA-Z0-9._/-]+$/.test(trimmed)
+    ) {
       return trimmed;
     }
+
+    try {
+      const parsed = new URL(trimmed);
+      if (
+        parsed.protocol === 'https:' &&
+        parsed.hostname.endsWith('.supabase.co') &&
+        !parsed.username &&
+        !parsed.password &&
+        !parsed.search &&
+        !parsed.hash &&
+        /^\/storage\/v1\/object\/public\/product-images\/[a-f0-9-]+\.(jpg|png|webp)$/i.test(parsed.pathname)
+      ) {
+        return parsed.href;
+      }
+    } catch {
+      // Invalid image URL; use the fallback.
+    }
+
     return '/assets/parem_toners_logo.jpg';
   }
 
@@ -361,7 +386,7 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
         el(
           'div',
           'text-xs font-bold text-slate-400 uppercase tracking-wider',
-          `${p.brand}${p.partNumber ? ' • ' + p.partNumber : ''}`
+          `${p.brand}${p.partNumber ? ' â€¢ ' + p.partNumber : ''}`
         )
       );
       flexInfo.append(thumbWrap, textCol);
@@ -554,14 +579,16 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
     descInput.value = editingProduct?.description || '';
     descWrap.append(descLabel, descInput);
 
-    // Image path + datalist
-    const imgWrap = el('div');
-    const imgLabel = el('label', 'block text-xs font-black text-slate-700 uppercase tracking-wider mb-2', 'Image Path (Local /assets/... or /logo.png)');
-    imgLabel.htmlFor = 'form-image';
+    // Product image: select from this device or keep an existing image path.
+    const imgWrap = el('div', 'space-y-3');
+    const imgLabel = el('label', 'block text-xs font-black text-slate-700 uppercase tracking-wider mb-2', 'Product Image');
+    imgLabel.htmlFor = 'form-image-file';
+
     const imgInput = el('input', 'w-full bg-[#F0FBFF] border border-[#BAE6FD] rounded-xl py-3 px-4 focus:ring-2 focus:ring-[#00CCFF] outline-none font-bold text-sm');
     imgInput.id = 'form-image';
     imgInput.type = 'text';
     imgInput.setAttribute('list', 'amanah-image-options');
+    imgInput.placeholder = 'Existing image path or URL';
     imgInput.value =
       editingProduct?.imageUrl ||
       '/assets/aistudio/WhatsApp_Image_2026-11-17_at_11.40.28_6b205af5.jpeg';
@@ -573,7 +600,61 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
       opt.value = p;
       datalist.appendChild(opt);
     }
-    imgWrap.append(imgLabel, imgInput, datalist);
+
+    const imageFileInput = el('input', 'block w-full text-sm text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-[#0B2046] file:px-4 file:py-3 file:font-bold file:text-white hover:file:bg-[#15346B]');
+    imageFileInput.id = 'form-image-file';
+    imageFileInput.type = 'file';
+    imageFileInput.accept = 'image/jpeg,image/png,image/webp';
+
+    const imageHelp = el('p', 'text-xs text-slate-500', 'Choose a JPEG, PNG or WebP photo. Maximum size: 5 MB. Selecting a new photo replaces the current image.');
+    const imagePreview = el('img', 'hidden h-40 w-40 rounded-xl border border-[#BAE6FD] bg-white object-contain p-2');
+    imagePreview.alt = 'Selected product image preview';
+
+    imagePreview.src = safeAssetUrl(editingProduct?.imageUrl || imgInput.value);
+
+    if (editingProduct?.imageUrl || imgInput.value) {
+      imagePreview.classList.remove('hidden');
+    }
+
+    imageFileInput.addEventListener('change', () => {
+      const selected = imageFileInput.files?.[0];
+
+      if (!selected) return;
+
+      if (selected.size > 5 * 1024 * 1024) {
+        imageFileInput.value = '';
+        imagePreview.classList.add('hidden');
+        modalImageError.textContent = 'Image must be 5 MB or smaller.';
+        modalImageError.classList.remove('hidden');
+        return;
+      }
+
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(selected.type)) {
+        imageFileInput.value = '';
+        imagePreview.classList.add('hidden');
+        modalImageError.textContent = 'Choose a JPEG, PNG or WebP image.';
+        modalImageError.classList.remove('hidden');
+        return;
+      }
+
+      modalImageError.classList.add('hidden');
+      imagePreview.src = URL.createObjectURL(selected);
+      imagePreview.classList.remove('hidden');
+    });
+
+    const modalImageError = el('p', 'hidden text-red-600 text-xs font-bold');
+    modalImageError.setAttribute('role', 'alert');
+
+    imgWrap.append(
+      imgLabel,
+      imageFileInput,
+      imageHelp,
+      imagePreview,
+      modalImageError,
+      el('p', 'text-xs font-bold text-slate-500', 'Or use an existing image path:'),
+      imgInput,
+      datalist
+    );
 
     const modalErr = el('p', 'hidden text-red-600 text-xs font-bold');
     modalErr.setAttribute('role', 'alert');
@@ -617,6 +698,45 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
         imageUrl: imgInput.value.trim(),
       };
 
+      const selectedImage = imageFileInput.files?.[0];
+
+      if (selectedImage) {
+        saveBtn.textContent = 'Uploading Image...';
+
+        const uploadForm = new FormData();
+        uploadForm.append('file', selectedImage);
+
+        const uploadResponse = await fetch('/api/admin/upload-image', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${authToken}`,
+          },
+          body: uploadForm,
+        });
+
+        const uploadData = (await uploadResponse.json()) as {
+          imageUrl?: string;
+          error?: string;
+        };
+
+        if (uploadResponse.status === 401) {
+          authToken = null;
+          adminStatus.authenticated = false;
+          isModalOpen = false;
+          editingProduct = null;
+          render();
+          return;
+        }
+
+        if (!uploadResponse.ok || !uploadData.imageUrl) {
+          throw new Error(uploadData.error || 'Image upload failed.');
+        }
+
+        payload.imageUrl = uploadData.imageUrl;
+      }
+
+      saveBtn.textContent = 'Saving Product...';
+
       const targetUrl = editingProduct ? `/api/products/${encodeURIComponent(editingProduct.id)}` : '/api/products';
       const method = editingProduct ? 'PUT' : 'POST';
 
@@ -654,8 +774,10 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
         editingProduct = null;
         await fetchProducts();
         render();
-      } catch {
-        modalErr.textContent = 'Network error while saving product.';
+      } catch (error) {
+        modalErr.textContent = error instanceof Error
+          ? error.message
+          : 'Network error while saving product.';
         modalErr.classList.remove('hidden');
         saveBtn.disabled = false;
         saveBtn.textContent = 'Save Product';
@@ -748,7 +870,7 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
     bannerLeft.append(
       el('span', 'bg-[#00CCFF] text-[#0B2046] text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest inline-block mb-2', 'Authenticated Session'),
       el('h2', 'text-3xl font-black uppercase tracking-tight', 'Inventory Management'),
-      el('p', 'text-xs text-[#BAE6FD] uppercase tracking-widest mt-1', 'Parem Toners • Latema Road, 00400')
+      el('p', 'text-xs text-[#BAE6FD] uppercase tracking-widest mt-1', 'Parem Toners â€¢ Latema Road, 00400')
     );
 
     const bannerActions = el('div', 'flex items-center space-x-4 relative z-10');
@@ -864,3 +986,4 @@ const assetPaths = Object.keys(IMAGE_DIMENSIONS);
 
   fetchStatusAndBoot();
 </script>
+

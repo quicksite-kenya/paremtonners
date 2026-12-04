@@ -1,4 +1,4 @@
-
+﻿
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Product } from '../data/products';
 
@@ -43,7 +43,7 @@ type InquiryInput = {
 
 let supabaseInstance: SupabaseClient | null = null;
 
-function getDb(): SupabaseClient {
+export function getDb(): SupabaseClient {
   if (supabaseInstance) return supabaseInstance;
 
   const url = (import.meta.env.SUPABASE_URL || process.env.SUPABASE_URL)?.trim();
@@ -315,4 +315,5 @@ export async function recordInquiry(
 
   return Number(data.id);
 }
+
 

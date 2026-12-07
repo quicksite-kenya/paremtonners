@@ -6,7 +6,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 ---
 
 <Layout 
-  title="Inquiry Cart & Quotation Request — Parem Toners" 
+  title="Inquiry Cart & Quotation Request Ã¢â‚¬â€ Parem Toners" 
   description="Review your selected toner cartridges, adjust quantities, and request an instant quotation via form or WhatsApp."
 >
   <Header slot="header" />
@@ -19,7 +19,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
       <span class="text-[#00CCFF] font-black text-xs tracking-[0.3em] uppercase mb-2 inline-block">Official Quotations</span>
       <h1 class="text-3xl md:text-5xl font-black uppercase tracking-tight mb-2">Inquiry Cart Desk</h1>
       <p class="text-slate-300 max-w-xl mx-auto text-xs sm:text-sm uppercase tracking-widest font-bold">
-        Manage your items and request immediate competitive pricing from our Latema Road, 00400 sales team.
+        Manage your items and request immediate competitive pricing from our sales team.
       </p>
     </div>
   </div>
@@ -152,7 +152,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
     msgP.append('Thank you, ');
     msgP.appendChild(el('strong', 'text-[#0B2046]', nameInput));
     msgP.append('. Your inquiry has been sent to our desk at ');
-    msgP.appendChild(el('strong', 'text-[#0B2046]', 'Latema Road, 00400'));
+    msgP.appendChild(el('strong', 'text-[#0B2046]', 'P.O. Box 16285-00100 Nrb'));
     msgP.append('. Our sales representative will contact you at ');
     msgP.appendChild(el('strong', 'text-[#0B2046]', phoneInput));
     msgP.append('.');
@@ -199,7 +199,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 
     const totalQuantity = cart.reduce((acc, i) => acc + i.quantity, 0);
     const itemsSummary = cart
-      .map((item) => `• ${item.quantity}x ${item.brand} ${item.model}${item.partNumber ? ` (Part: ${item.partNumber})` : ''}`)
+      .map((item) => `Ã¢â‚¬Â¢ ${item.quantity}x ${item.brand} ${item.model}${item.partNumber ? ` (Part: ${item.partNumber})` : ''}`)
       .join('\n');
     const quickWaUrl = `https://wa.me/254722694443?text=${encodeURIComponent(
       `Hello Parem Toners, I would like to request an instant quotation for the following items:\n${itemsSummary}\n\nPlease advise on pricing and delivery to my office in Nairobi.`
@@ -317,8 +317,8 @@ import Breadcrumb from '../components/Breadcrumb.astro';
     const deskBox = el('div', 'mb-6 bg-[#F0FBFF] p-4 rounded-2xl border border-[#BAE6FD]');
     deskBox.append(
       el('p', 'text-[10px] font-black text-[#007BA7] uppercase tracking-widest', 'Office Desk'),
-      el('p', 'text-xs font-black text-[#0B2046] mt-0.5', 'Latema Road, 00400 • 0722 694443 / +254 722 694443'),
-      el('p', 'text-[11px] font-bold text-slate-600 mt-0.5', 'info@paremagencies.co.ke • paremtoners.co.ke')
+      el('p', 'text-xs font-black text-[#0B2046] mt-0.5', 'P.O. Box 16285-00100 Nrb Ã¢â‚¬Â¢ 0722 694443 / +254 722 694443'),
+      el('p', 'text-[11px] font-bold text-slate-600 mt-0.5', 'info@paremagencies.co.ke Ã¢â‚¬Â¢ paremtoners.co.ke')
     );
 
     const formHeading = el('h2', 'text-xl font-black text-[#0B2046] uppercase mb-4', 'Request Official Quote');
@@ -363,7 +363,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
     const nameField = makeField('cust-name', 'Your Full Name *', 'text', 'e.g. Grace Wanjiku', true);
     const phoneField = makeField('cust-phone', 'Phone / WhatsApp Number *', 'tel', 'e.g. 0722000000', true);
     const orgField = makeField('cust-org', 'Company / Organization (Optional)', 'text', 'e.g. Standard Holdings Ltd', false);
-    const notesField = makeField('cust-notes', 'Delivery Location or Notes (Optional)', 'textarea', 'e.g. Office delivery at Upper Hill, Nairobi or Latema Road pickup...', false);
+    const notesField = makeField('cust-notes', 'Delivery Location or Notes (Optional)', 'textarea', 'e.g. Office delivery at Upper Hill, Nairobi or another preferred delivery location...', false);
 
     const formErr = el('p', 'hidden text-red-600 text-xs font-bold');
     formErr.setAttribute('role', 'alert');
